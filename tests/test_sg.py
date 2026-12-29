@@ -37,6 +37,7 @@ def test_identifiers(text, expected):
 
 @pytest.mark.parametrize("fact, key", [
     ("Credit score: 1920", ("CREDIT_SCORE", "1920")),
+    ("Credit score 1,850.", ("CREDIT_SCORE", "1,850")),
     ("Outstanding balance of S$12,500.00", ("LOAN", "S$12,500.00")),
     ("Account is 60 days past due", ("DELINQUENCY", "60 days past due")),
     ("Monthly salary: SGD 6,200", ("INCOME", "SGD 6,200")),
@@ -51,12 +52,18 @@ def test_facts_need_a_person(fact, key):
 
 
 @pytest.mark.parametrize("text", [
+    "Customers with a credit score above 1,800",
     "Personal loan of up to S$50,000 for customers with income above S$30,000",
     "Minimum salary: S$3,000 or more required",
     "Terms and Conditions apply. Visit our branch at Raffles Place.",
 ])
 def test_general_text_is_not_personal(text):
     assert found(text) == {}
+
+
+@pytest.mark.parametrize("value", ["1,85", "1,8500", "1,850.50", "1,850,000"])
+def test_credit_score_does_not_match_partial_numbers(value):
+    assert found(f"Credit score: {value}") == {}
 
 
 def test_checksums():

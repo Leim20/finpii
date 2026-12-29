@@ -69,7 +69,7 @@ def _account(m: re.Match, c: Context):
 _UNIT = r"#\s?B?\d{1,3}\s?-\s?\d{1,5}[A-Z]?"
 
 RULES: tuple[Rule, ...] = (
-    *english_rules(r"S\$|SGD|\$", r"SGD|Singapore dollars"),
+    *english_rules(r"S\$|SGD|\$", r"SGD|Singapore dollars", credit_score=r"\d{3,4}|\d,\d{3}"),
     Rule("NRIC", re.compile(r"(?<![A-Za-z\d])[STFGM]\d{7}[A-Z](?![A-Za-z\d])"), _nric, 100),
     Rule("NRIC", re.compile(r"(?<![A-Za-z\d])[STFGMX*x][*xX]{4}\d{3}[A-Z](?![A-Za-z\d])"),
          lambda m, c: (False, "partly masked NRIC/FIN"), 99),

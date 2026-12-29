@@ -150,7 +150,7 @@ def _street(m: re.Match, c: Context):
     return None
 
 
-def english_rules(currency: str, plain_number: str) -> tuple[Rule, ...]:
+def english_rules(currency: str, plain_number: str, *, credit_score: str = r"\d{3,4}") -> tuple[Rule, ...]:
     """currency: pattern for currency signs and codes. plain_number: currency codes that follow the amount."""
     unit = r"(?:\s?(?:k|m|bn|thousand|million|billion)\b)?"
     money = rf"(?:(?:{currency})\s?\d(?:[\d,]{{0,17}}\d)?(?:\.\d{{1,2}})?{unit}|\d(?:[\d,]{{0,17}}\d)?(?:\.\d{{1,2}})?{unit}\s?(?:{plain_number}))"
@@ -238,7 +238,7 @@ def english_rules(currency: str, plain_number: str) -> tuple[Rule, ...]:
 
         *crypto_facts("en"),
         *f("CREDIT_SCORE", "credit score value",
-           r"(?:credit (?:score|rating)|FICO(?: (?:score )?(?:8|9|10)(?!\d))?(?: score)?|VantageScore(?: [34]\.0)?|(?:experian|equifax|transunion|clearscore|credit bureau|CBS) (?:credit )?(?:score|rating))" + _GAP + r"(?P<v>\d{3,4})(?!\d|[.,]\d)"),
+           r"(?:credit (?:score|rating)|FICO(?: (?:score )?(?:8|9|10)(?!\d))?(?: score)?|VantageScore(?: [34]\.0)?|(?:experian|equifax|transunion|clearscore|credit bureau|CBS) (?:credit )?(?:score|rating))" + _GAP + rf"(?P<v>{credit_score})(?!\d|[.,]\d)"),
         *f("LOAN", "loan or debt amount",
            rf"(?:mortgage|(?:home|personal|car|student|renovation|business) loan|loan|overdraft|outstanding (?:balance|debt|amount)|debts?|owes?|card balance){_GAP}(?P<v>{money})"),
         *f("DELINQUENCY", "arrears or default",
